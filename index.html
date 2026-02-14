@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Math Drill</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .problem {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Math Drill</h1>
+
+    <label>Choose Level:</label>
+    <select id="level">
+        <option value="1">Level 1 (1 digit)</option>
+        <option value="2">Level 2 (2 digits)</option>
+        <option value="3">Level 3 (3 digits)</option>
+    </select>
+
+    <div class="problem" id="problem">Press Next to start</div>
+
+    <input type="number" id="answer" placeholder="Your answer" />
+    <br><br>
+
+    <button id="submitBtn" onclick="submitAnswer()" disabled>Submit</button>
+    <button onclick="nextProblem()">Next</button>
+
+    <h3 id="feedback"></h3>
+    <h3 id="score">Score: 0 / 0</h3>
+
+    <script>
+        // Enable/disable submit button based on input
+        document.getElementById("answer").addEventListener("input", function () {
+            const submitBtn = document.getElementById("submitBtn");
+            submitBtn.disabled = this.value.trim() === "";
+        });
+
+
+        let currentProblem = null;
+        let score = 0;
+        let total = 0;
+
+        function generateNumber(level) {
+            if (level == 1) return Math.floor(Math.random() * 9) + 1;
+            if (level == 2) return Math.floor(Math.random() * 90) + 10;
+            if (level == 3) return Math.floor(Math.random() * 900) + 100;
+        }
+
+        function generateProblem() {
+            const level = parseInt(document.getElementById("level").value);
+            const a = generateNumber(level);
+            const b = generateNumber(level);
+            const ops = ["+", "-", "*"];
+            const op = ops[Math.floor(Math.random() * ops.length)];
+
+            return {
+                a,
+                b,
+                op,
+                question: `${a} ${op} ${b}`,
+                answer: eval(`${a} ${op} ${b}`)
+            };
+        }
+
+        function nextProblem() {
+            currentProblem = generateProblem();
+            document.getElementById("problem").innerText = currentProblem.question;
+            document.getElementById("feedback").innerText = "";
+            document.getElementById("answer").value = "";
+        }
+
+        function submitAnswer() {
+            if (!currentProblem) return;
+
+            const userAnswer = parseInt(document.getElementById("answer").value);
+            total++;
+
+            if (userAnswer === currentProblem.answer) {
+                score++;
+                document.getElementById("feedback").innerText = "Correct!";
+                document.getElementById("feedback").style.color = "green";
+            } else {
+                document.getElementById("feedback").innerText =
+                    `Wrong. Correct answer: ${currentProblem.answer}`;
+                document.getElementById("feedback").style.color = "red";
+            }
+
+            document.getElementById("score").innerText = `Score: ${score} / ${total}`;
+            nextProblem();
+        }
+    </script>
+
+</body>
+
+</html>
