@@ -117,3 +117,37 @@ button:disabled {
     color: #0d47a1;
     font-weight: bold;
 }
+
+/* Correct answer fade */
+.score-correct {
+    animation: fadeGreen 3s ease-out;
+}
+
+/* Wrong answer fade */
+.score-wrong {
+    animation: fadeRed 3s ease-out;
+}
+
+/* Green fade animation */
+@keyframes fadeGreen {
+    0% {
+        background-color: #c8f7c5;
+    }
+
+    /* light green */
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* Red fade animation */
+@keyframes fadeRed {
+    0% {
+        background-color: #f7c5c5;
+    }
+
+    /* light pink */
+    100% {
+        background-color: transparent;
+    }
+}

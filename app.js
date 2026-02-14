@@ -14,10 +14,11 @@ document.getElementById("answer").addEventListener("input", function () {
 });
 
 function generateNumber(level) {
-    if (level == 1) return Math.floor(Math.random() * 9) + 1;
-    if (level == 2) return Math.floor(Math.random() * 90) + 10;
-    if (level == 3) return Math.floor(Math.random() * 900) + 100;
+    if (level == 1) return Math.floor(Math.random() * 10);        // 0–9
+    if (level == 2) return Math.floor(Math.random() * 100);       // 0–99
+    if (level == 3) return Math.floor(Math.random() * 1000);      // 0–999
 }
+
 
 function generateProblem() {
     const level = parseInt(document.getElementById("level").value);
@@ -49,16 +50,27 @@ function submitAnswer() {
     const userAnswer = parseInt(document.getElementById("answer").value);
     total++;
 
+    const scoreBox = document.getElementById("score");
+
     if (userAnswer === currentProblem.answer) {
         score++;
         document.getElementById("feedback").innerText = "Correct!";
         document.getElementById("feedback").style.color = "green";
+
+        // Add green fade
+        scoreBox.classList.add("score-correct");
+        setTimeout(() => scoreBox.classList.remove("score-correct"), 3000);
+
     } else {
         document.getElementById("feedback").innerText =
             `Wrong. Correct answer: ${currentProblem.answer}`;
         document.getElementById("feedback").style.color = "red";
+
+        // Add red fade
+        scoreBox.classList.add("score-wrong");
+        setTimeout(() => scoreBox.classList.remove("score-wrong"), 3000);
     }
 
-    document.getElementById("score").innerText = `Score: ${score} / ${total}`;
+    scoreBox.innerText = `Score: ${score} / ${total}`;
     nextProblem();
 }
